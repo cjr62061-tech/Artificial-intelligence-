@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "brainKaam": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && (!data.exists() || data.child('kisne').val() == auth.uid || auth.token.email == 'cjr62061@gmail.com')",
+        ".validate": "newData.hasChildren(['field','kaam','halat','kisne'])"
+      }
+    },
+    "online": {
+      ".read": "auth != null",
+      "$uid": { ".write": "auth != null && auth.uid == $uid" }
+    },
+    "call": {
+      ".read": "auth != null",
+      "$id": { ".write": "auth != null" }
+    }
+  }
+}
