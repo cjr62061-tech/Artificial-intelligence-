@@ -1,0 +1,101 @@
+:root{--rang:#1f6feb;--rang2:#7b2fff;--bg:#f4f6fb;--card:#fff;
+--text:#111827;--halka:#6b7280;--line:#e5e7eb;
+--parchaai:0 8px 28px rgba(15,23,42,.10)}
+body.dark{--bg:#0b1220;--card:#111827;--text:#f9fafb;
+--halka:#9ca3af;--line:#1f2937;--parchaai:0 8px 28px rgba(0,0,0,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);
+color:var(--text);transition:.25s}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;
+background:var(--card);position:sticky;top:0;z-index:20;
+border-bottom:1px solid var(--line)}
+header img{width:40px;height:40px;border-radius:12px}
+#headerNaam{display:block;font-size:18px;line-height:1.15}
+#headerChhota{display:block;color:var(--halka);font-size:12px}
+.iconBtn{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);
+background:var(--card);color:var(--text);font-size:20px;cursor:pointer;flex:none}
+.iconBtn:active{transform:scale(.94)}
+#backBtn.band,#aageBtn.band{opacity:.28;pointer-events:none}
+#searchBar{padding:12px 16px;background:var(--card)}
+#search,#appSearch,#fileSearch{width:100%;padding:15px 18px;border-radius:16px;
+border:1px solid var(--line);background:var(--bg);color:var(--text);
+font-size:16px;outline:none;margin-bottom:10px}
+#loginPage{position:fixed;inset:0;background:var(--bg);z-index:100;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+padding:24px;text-align:center;overflow:auto}
+#loginPage img{width:96px;height:96px;border-radius:26px}
+.btn{background:linear-gradient(135deg,var(--rang),var(--rang2));color:#fff;
+border:0;padding:13px 20px;border-radius:13px;font-size:15px;font-weight:600;
+cursor:pointer;margin:5px 4px 5px 0}
+.btn.bada{width:100%;max-width:380px;padding:16px;font-size:17px}
+#loginError{color:#dc2626}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:86%;max-width:380px;
+background:var(--card);z-index:60;padding:20px;overflow:auto;
+transform:translateX(-105%);transition:transform .28s ease;
+box-shadow:var(--parchaai)}
+#drawer.khula{transform:translateX(0)}
+#drawerParda{display:none;position:fixed;inset:0;background:#0008;z-index:55}
+#drawerParda.khula{display:block}
+#drawerUpar{display:flex;align-items:center;gap:8px;margin-bottom:22px}
+#drawerUpar b{flex:1;font-size:26px;font-weight:500}
+.drawerItem{display:flex;align-items:center;gap:22px;padding:17px 4px;
+font-size:20px;cursor:pointer;border-radius:12px}
+.drawerItem:active{background:var(--bg)}
+.drawerItem span{width:30px;text-align:center;font-size:24px}
+.drawerChhota{color:var(--halka);margin:30px 4px 6px;font-size:17px}
+#drawerNeeche{display:flex;gap:10px;align-items:center;margin-top:34px}
+#drawerNeeche .btn{flex:1;border-radius:30px;padding:15px}
+#appPanel{display:none;background:var(--card);max-height:74vh;overflow:auto;
+padding:0 16px 18px;border-bottom:1px solid var(--line)}
+#appPanel.khula{display:block}
+#panelUpar{display:flex;align-items:center;gap:10px;padding:12px 0}
+#panelUpar b{flex:1;font-size:18px}
+#appGinti{background:var(--bg);color:var(--rang);padding:4px 12px;
+border-radius:20px;font-weight:bold}
+#tabs{display:flex;gap:18px;overflow-x:auto;padding-bottom:10px}
+#tabs span{cursor:pointer;white-space:nowrap;padding-bottom:7px}
+#tabs .on{color:var(--rang);border-bottom:3px solid var(--rang);font-weight:bold}
+#appGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 12px}
+@media(min-width:700px){#appGrid{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:1100px){#appGrid{grid-template-columns:repeat(8,1fr)}}
+.app{text-align:center;cursor:pointer}
+.app .icon{width:64px;height:64px;margin:auto;border-radius:19px;
+background:linear-gradient(145deg,var(--card),var(--bg));
+box-shadow:var(--parchaai);display:flex;align-items:center;
+justify-content:center;font-size:32px}
+.app:active .icon{transform:scale(.92)}
+.app small{display:block;margin-top:8px;font-size:13px;color:var(--halka)}
+#aiScreen{display:flex;flex-direction:column;height:calc(100vh - 150px)}
+#chatList{flex:1;overflow:auto;padding:16px;text-align:center}
+#beechLogo{width:110px;height:110px;border-radius:30px;margin-top:24px}
+#beechSawaal{font-size:30px;font-weight:500}
+.msg{max-width:84%;padding:13px 16px;border-radius:20px;margin:11px 0;
+line-height:1.6;box-shadow:var(--parchaai);text-align:left;background:var(--card)}
+.msg.mera{background:linear-gradient(135deg,var(--rang),var(--rang2));
+color:#fff;margin-left:auto}
+.msg pre{background:#0b1220;color:#e5e7eb;padding:13px;border-radius:12px;overflow:auto}
+#likhneWala{display:flex;gap:8px;padding:12px;background:var(--card);
+border-top:1px solid var(--line)}
+#aiInput{flex:1;padding:14px;border-radius:26px;border:1px solid var(--line);
+background:var(--bg);color:var(--text);font-size:16px;resize:none}
+#likhneWala button{width:50px;border:0;border-radius:50%;
+background:var(--rang);color:#fff;font-size:20px;cursor:pointer;flex:none}
+#khulaApp,#filePanel,#settingPanel{display:none;position:fixed;inset:0;
+background:var(--bg);z-index:40;overflow:auto}
+#khulaApp.khula,#filePanel.khula,#settingPanel.khula{display:block}
+.uparBar{display:flex;align-items:center;gap:12px;padding:14px 16px;
+border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:5}
+.uparBar b{flex:1;font-size:19px}
+.uparBar button{background:none;border:0;font-size:22px;cursor:pointer;color:var(--text)}
+#khulaBody{padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+padding:18px;margin:14px 0;box-shadow:var(--parchaai);text-align:left}
+.card input,.card select,.card textarea{width:100%;padding:13px;border-radius:12px;
+border:1px solid var(--line);background:var(--bg);color:var(--text);
+margin:7px 0;font-size:15px}
+pre{white-space:pre-wrap;max-height:380px;overflow:auto}
+canvas{background:#fff;border:1px solid var(--line);border-radius:12px;max-width:100%}
+#infinityBtn{position:fixed;right:16px;bottom:92px;width:62px;height:62px;
+border-radius:50%;border:0;font-size:31px;color:#fff;z-index:35;
+background:linear-gradient(135deg,var(--rang2),var(--rang));
+box-shadow:0 6px 18px #0004}
