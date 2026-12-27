@@ -32,6 +32,7 @@ async function aiBhejo(){
   if(!sawaal) return;
   input.value="";
   msgDikhao(sawaal,true);
+chatSave(sawaal);
   let wait=msgDikhao("🧠 Soch raha hu...",false);
   let field=fieldChuno(sawaal);
   let id=await brainKoBhejo(field,sawaal,true);
