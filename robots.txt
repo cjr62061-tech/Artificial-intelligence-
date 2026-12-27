@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ai-world-c3b11.web.app/sitemap.xml
