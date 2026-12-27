@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="ExG_I3EwxIlPy76MjM0JjrWL9VXl2DjGlxcTcRsde9c" />
+<title>AI World</title>
+<meta name="description" content="AI World - har field ka AI, book, code, 3D, design, engineering, chemistry.">
+<link rel="icon" type="image/png" href="/b.png">
+<link rel="apple-touch-icon" href="/b.png">
+<meta property="og:site_name" content="AI World">
+<meta property="og:title" content="AI World">
+<meta property="og:image" content="https://ai-world-c3b11.web.app/b.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <img src="b.png" alt="AI World">
+  <b>AI World</b>
+  <span id="userNaam"></span>
+  <button id="panelBtn" onclick="panelToggle()">📐</button>
+</header>
+
+<div id="searchBar">
+  <input id="search" placeholder="🔍 App khojo ya AI se puchho...">
+</div>
+
+<!-- APP PANEL, 📐 dabane se khulega -->
+<div id="appPanel">
+  <div id="panelUpar">
+    <b>📱 App Panel</b>
+    <span id="appGinti"></span>
+    <button onclick="panelToggle()">❌</button>
+  </div>
+  <div id="tabs"></div>
+  <div id="appGrid"></div>
+</div>
+
+<!-- MAIN SCREEN, AI WALI -->
+<main id="aiScreen">
+  <div id="chatList">
+    <div class="msg ai">👋 Mai AI World hu. Kuch bhi puchho, ya 📐 dabake app kholo.</div>
+  </div>
+  <div id="loginBtns">
+    <button onclick="loginKaro('google')">🔐 Google</button>
+    <button onclick="loginKaro('github')">🐙 GitHub</button>
+    <button onclick="loginKaro('guest')">👤 Guest</button>
+  </div>
+  <div id="likhneWala">
+    <input type="file" id="uploadFile" accept="image/*,video/*,.glb,.gltf" hidden>
+    <button onclick="document.getElementById('uploadFile').click()">📎</button>
+    <textarea id="aiInput" rows="1" placeholder="AI se puchho..."></textarea>
+    <button onclick="aiBhejo()">➤</button>
+  </div>
+</main>
+
+<!-- CHUNA HUA APP YAHI KHULEGA -->
+<div id="khulaApp">
+  <div id="khulaUpar">
+    <button onclick="appBand()">⬅️</button>
+    <b id="khulaNaam"></b>
+    <button onclick="panelToggle()">📐</button>
+  </div>
+  <div id="khulaBody"></div>
+</div>
+
+<button id="infinityBtn" onclick="filePanelToggle()">♾️</button>
+
+<div id="filePanel">
+  <div id="khulaUpar">
+    <button onclick="filePanelToggle()">⬅️</button>
+    <b>♾️ File Panel</b>
+    <button onclick="sabDownload()">⬇️ ZIP</button>
+  </div>
+  <input id="fileSearch" placeholder="File dhundo..." oninput="fileDikhao()">
+  <div id="fileList"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script type="module" src="js/firebase.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/file-panel.js"></script>
+<script src="apps/calculator.js"></script>
+<script src="apps/chemistry.js"></script>
+<script src="apps/design.js"></script>
+<script src="apps/animation.js"></script>
+<script src="apps/model3d.js"></script>
+<script src="apps/chat.js"></script>
+<script src="apps/admin.js"></script>
+</body>
+</html>
