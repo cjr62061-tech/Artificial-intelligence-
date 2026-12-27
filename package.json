@@ -1,0 +1,13 @@
+{
+  "name": "ai-world",
+  "version": "1.0.0",
+  "description": "AI World Brain Panel",
+  "main": "worker.js",
+  "scripts": {
+    "worker": "node worker.js",
+    "deploy": "firebase deploy --only hosting"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  }
+}
