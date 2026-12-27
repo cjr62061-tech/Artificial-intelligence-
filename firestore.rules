@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function adminHai() {
+      return request.auth != null
+        && request.auth.token.email == 'cjr62061@gmail.com';
+    }
+    function loginHai() { return request.auth != null; }
+
+    match /users/{uid} {
+      allow read: if loginHai();
+      allow create: if loginHai() && request.auth.uid == uid;
+      allow update: if adminHai()
+        || (request.auth.uid == uid
+            && request.resource.data.banned == resource.data.banned
+            && request.resource.data.blocked == resource.data.blocked
+            && request.resource.data.vip == resource.data.vip
+            && resource.data.email != 'cjr62061@gmail.com');
+      allow delete: if false;
+    }
+    match /files/{id} {
+      allow read, delete: if adminHai()
+        || (loginHai() && resource.data.uid == request.auth.uid);
+      allow create: if loginHai()
+        && request.resource.data.uid == request.auth.uid;
+      allow update: if false;
+    }
+    match /chat/{id} {
+      allow read: if loginHai();
+      allow create: if loginHai()
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if adminHai();
+    }
+    match /players/{uid} {
+      allow read, write: if loginHai()
+        && (request.auth.uid == uid || adminHai());
+    }
+    match /leaderboard/{uid} {
+      allow read: if true;
+      allow write: if loginHai() && request.auth.uid == uid;
+    }
+    match /dukaan/{id} {
+      allow read: if true;
+      allow create, update: if loginHai();
+      allow delete: if adminHai();
+    }
+    match /guild/{id} {
+      allow read: if true;
+      allow create, update: if loginHai();
+      allow delete: if adminHai();
+    }
+    match /plot/{id} {
+      allow read: if true;
+      allow create, update: if loginHai();
+      allow delete: if adminHai();
+    }
+    match /gift/{id} {
+      allow read, update: if loginHai()
+        && resource.data.kisko == request.auth.uid;
+      allow create: if loginHai();
+      allow delete: if adminHai();
+    }
+    match /noti/{id} {
+      allow read, update: if loginHai()
+        && resource.data.kisko == request.auth.uid;
+      allow create: if loginHai();
+      allow delete: if adminHai();
+    }
+  }
+}
