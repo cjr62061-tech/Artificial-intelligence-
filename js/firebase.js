@@ -105,6 +105,7 @@ window.jawabSuno=function(id,dabba){
     let k=snap.val();if(!k)return;
     if(k.halat=="✅ Ho gaya"&&k.jawab){
       dabba.innerHTML=DOMPurify.sanitize(marked.parse(k.jawab));
+if(window.bolkeSunao) bolkeSunao(k.jawab);
       await fileSaveKaro(k.field,k.kaam,k.jawab);
     }else if(k.halat=="❌ Fail"){
       dabba.innerText="❌ Nahi hua: "+(k.jawab||"");
